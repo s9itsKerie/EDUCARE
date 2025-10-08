@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
-    height: 250,
+    height: 580,
     overflow: 'hidden',
   },
   content: {
@@ -75,5 +75,8 @@ const styles = StyleSheet.create({
     padding: 32,
     gap: 16,
     overflow: 'hidden',
+    marginTop: 50, // Push the content background down to show more image
+    borderTopLeftRadius: 20, // Optional: add rounded corners for better design
+    borderTopRightRadius: 20,
   },
 });

@@ -1,8 +1,7 @@
 import { Tabs } from "expo-router";
 import { Image, StyleSheet, Text, View } from "react-native";
 
-import { HapticTab } from "@/components/haptic-tab";
-import { IconSymbol } from "@/components/ui/icon-symbol";
+// import { IconSymbol } from "@/components/ui/icon-symbol";
 import { Colors } from "@/constants/theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 
@@ -14,22 +13,30 @@ export default function TabLayout() {
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
         headerShown: true, // Changed to true to show header
-        tabBarButton: HapticTab,
-
-        // ✅ Move tabs visually to top
+        // tabBarShowLabel: false, // Hide labels if you want icon-only tabs
+        tabBarIcon: () => null,
         tabBarStyle: {
           position: "absolute",
           top: 37, //Adjust this value to center with your logo/text area
-          right: 20, // pushes tabs to the right side
+          right: 40, // pushes tabs to the right side
           left: "auto",
           width: "auto",
           backgroundColor: "transparent",
           elevation: 0,
           borderTopWidth: 0,
           borderBottomWidth: 0,
+          paddingRight: 20,
+          flexDirection: "row",
         },
-        sceneContainerStyle: {
-          paddingTop: 100, // prevents content from hiding behind header
+        tabBarItemStyle: {
+          paddingHorizontal: 0,
+          width: "auto",
+          minWidth: "auto",
+        },
+        tabBarLabelStyle: {
+          fontSize: 13,
+          marginHorizontal: 0,
+          width: "auto",
         },
 
         // Header with logo
@@ -43,7 +50,7 @@ export default function TabLayout() {
                 flexDirection: "row",
                 alignItems: "center",
                 justifyContent: "space-between",
-                paddingHorizontal: 20, // ✅ gives spacing on both sidesF
+                paddingHorizontal: 20,
               },
             ]}
           >
@@ -85,36 +92,36 @@ export default function TabLayout() {
         name="home"
         options={{
           title: "Home",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="house.fill" color={color} />
-          ),
+          // tabBarIcon: ({ color }) => (
+          //   <IconSymbol size={28} name="house.fill" color={color} />
+          // ),
         }}
       />
       <Tabs.Screen
         name="admission"
         options={{
           title: "Admission",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="paperplane.fill" color={color} />
-          ),
+          // tabBarIcon: ({ color }) => (
+          //   <IconSymbol size={28} name="paperplane.fill" color={color} />
+          // ),
         }}
       />
       <Tabs.Screen
         name="about"
         options={{
           title: "About",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="paperplane.fill" color={color} />
-          ),
+          // tabBarIcon: ({ color }) => (
+          //   <IconSymbol size={28} name="paperplane.fill" color={color} />
+          // ),
         }}
       />
       <Tabs.Screen
         name="contact"
         options={{
           title: "Contact",
-          tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="paperplane.fill" color={color} />
-          ),
+          // tabBarIcon: ({ color }) => (
+          //   <IconSymbol size={28} name="paperplane.fill" color={color} />
+          // ),
         }}
       />
     </Tabs>
@@ -146,7 +153,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   logoSubtitle: {
-    fontSize: 16,
+    fontSize: 16.5,
     fontWeight: "600",
     fontFamily: "Times New Roman",
     letterSpacing: 0.8,
