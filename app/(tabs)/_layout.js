@@ -1,7 +1,6 @@
 import { Tabs } from "expo-router";
 import { Image, StyleSheet, Text, View } from "react-native";
 
-// import { IconSymbol } from "@/components/ui/icon-symbol";
 import { Colors } from "@/constants/theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 
@@ -45,19 +44,30 @@ export default function TabLayout() {
             style={[
               styles.headerContainer,
               {
-                backgroundColor: colorScheme === "dark" ? "#000" : "#fff",
+                backgroundColor: colorScheme === "dark" ? "#000000ff" : "#fff",
                 borderBottomColor: colorScheme === "dark" ? "#333" : "#e0e0e0",
                 flexDirection: "row",
                 alignItems: "center",
                 justifyContent: "space-between",
-                paddingHorizontal: 20,
+                paddingHorizontal: 5,
               },
             ]}
           >
             <View style={styles.logoContainer}>
+              {/* Three logos in a row */}
+              <Image
+                source={require("@/assets/images/Naga-City.png")}
+                style={styles.nagaCityLogo}
+                resizeMode="contain"
+              />
+              <Image
+                source={require("@/assets/images/EDUCARE-Program.png")}
+                style={styles.educareProgramLogo}
+                resizeMode="contain"
+              />
               <Image
                 source={require("@/assets/images/SEED-Logo.png")}
-                style={styles.logo}
+                style={styles.seedLogo}
                 resizeMode="contain"
               />
               <View style={styles.titleContainer}>
@@ -66,7 +76,6 @@ export default function TabLayout() {
                     styles.logoTitle,
                     {
                       color: Colors[colorScheme ?? "light"].text,
-                      // fontFamily: Fonts.rounded,
                     },
                   ]}
                 >
@@ -92,36 +101,24 @@ export default function TabLayout() {
         name="home"
         options={{
           title: "Home",
-          // tabBarIcon: ({ color }) => (
-          //   <IconSymbol size={28} name="house.fill" color={color} />
-          // ),
         }}
       />
       <Tabs.Screen
         name="admission"
         options={{
           title: "Admission",
-          // tabBarIcon: ({ color }) => (
-          //   <IconSymbol size={28} name="paperplane.fill" color={color} />
-          // ),
         }}
       />
       <Tabs.Screen
         name="about"
         options={{
           title: "About",
-          // tabBarIcon: ({ color }) => (
-          //   <IconSymbol size={28} name="paperplane.fill" color={color} />
-          // ),
         }}
       />
       <Tabs.Screen
         name="contact"
         options={{
           title: "Contact",
-          // tabBarIcon: ({ color }) => (
-          //   <IconSymbol size={28} name="paperplane.fill" color={color} />
-          // ),
         }}
       />
     </Tabs>
@@ -130,8 +127,8 @@ export default function TabLayout() {
 
 const styles = StyleSheet.create({
   headerContainer: {
-    paddingTop: 20,
-    paddingBottom: 15,
+    paddingTop: 8,
+    paddingBottom: 6,
     alignItems: "center",
     justifyContent: "center",
     borderBottomWidth: 1,
@@ -139,10 +136,9 @@ const styles = StyleSheet.create({
   logoContainer: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 15,
   },
   titleContainer: {
-    alignItems: "flex-start",
+    alignItems: "flex-center",
     justifyContent: "center",
   },
   logoTitle: {
@@ -159,12 +155,18 @@ const styles = StyleSheet.create({
     letterSpacing: 0.8,
     color: "#1E90FF",
   },
-  logo: {
-    width: 75,
-    height: 75,
-    borderRadius: 37.5, // half of width/height = circle shape
-    borderWidth: 1, // optional: thin outline
-    borderColor: "#ccc", // optional: light border color
-    backgroundColor: "#fff",
+  nagaCityLogo: {
+    width: 110,
+    height: 110,
+    marginRight: -17,
+  },
+  educareProgramLogo: {
+    width: 115,
+    height: 115,
+    marginRight: -25.1,
+  },
+  seedLogo: {
+    width: 115,
+    height: 115,
   },
 });

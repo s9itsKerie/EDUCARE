@@ -1,12 +1,10 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { Link } from "expo-router";
-import { useState } from "react";
 import {
   Image,
   Platform,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 
@@ -16,28 +14,14 @@ import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 
 export default function HomeScreen() {
-  const [imageScale, setImageScale] = useState(1);
-
-  const handleImagePress = () => {
-    // Toggle between normal size (1) and zoomed in (1.5)
-    setImageScale(imageScale === 1 ? 1.5 : 1);
-  };
-
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: "#A1CEDC", dark: "#1D3D47" }}
       headerImage={
-        <TouchableOpacity
-          onPress={handleImagePress}
-          activeOpacity={0.9}
-          style={{ width: "100%", height: "100%" }}
-        >
+        <View style={{ width: "100%", height: "100%" }}>
           <Image
             source={require("@/assets/images/educare-school-image.png")}
-            style={[
-              styles.educareImage,
-              { transform: [{ scale: imageScale }] },
-            ]}
+            style={styles.educareImage}
             onError={(error) => {
               console.log("Image load error:", error);
             }}
@@ -58,10 +42,11 @@ export default function HomeScreen() {
           <View style={styles.labelContainer}>
             <Text style={styles.labelText}>
               Educare services for kids combines daycare services with
-              Montessori-type education. There's at least one in your barangay.
+              Montessori-type education. There&apos;s at least one in your
+              barangay.
             </Text>
           </View>
-        </TouchableOpacity>
+        </View>
       }
     >
       <ThemedView style={styles.titleContainer}>
