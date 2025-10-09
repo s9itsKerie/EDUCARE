@@ -1,8 +1,6 @@
 import { StyleSheet } from 'react-native';
 import Animated, {
-  interpolate,
   useAnimatedScrollHandler,
-  useAnimatedStyle,
   useSharedValue,
 } from 'react-native-reanimated';
 
@@ -25,19 +23,7 @@ export default function ParallaxScrollView({
     },
   });
 
-  const headerAnimatedStyle = useAnimatedStyle(() => {
-    return {
-      transform: [
-        {
-          translateY: interpolate(
-            scrollY.value,
-            [-HEADER_HEIGHT, 0, HEADER_HEIGHT],
-            [-HEADER_HEIGHT / 2, 0, HEADER_HEIGHT * 0.75]
-          ),
-        },
-      ],
-    };
-  });
+  // Removed the headerAnimatedStyle to disable parallax effect
 
   return (
     <ThemedView style={styles.container}>
@@ -52,7 +38,7 @@ export default function ParallaxScrollView({
               backgroundColor: headerBackgroundColor[colorScheme],
               pointerEvents: 'none'
             },
-            headerAnimatedStyle,
+            // Removed headerAnimatedStyle - image now scrolls normally with content
           ]}>
           {headerImage}
         </Animated.View>

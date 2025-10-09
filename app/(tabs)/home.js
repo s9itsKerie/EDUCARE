@@ -8,14 +8,14 @@ import {
   View,
 } from "react-native";
 
+import HeaderScrollView from "@/components/header-scroll-view";
 import { HelloWave } from "@/components/hello-wave";
-import ParallaxScrollView from "@/components/parallax-scroll-view";
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
+    <HeaderScrollView
       headerBackgroundColor={{ light: "#A1CEDC", dark: "#1D3D47" }}
       headerImage={
         <View style={{ width: "100%", height: "100%" }}>
@@ -114,7 +114,7 @@ export default function HomeScreen() {
           <ThemedText type="defaultSemiBold">app-example</ThemedText>.
         </ThemedText>
       </ThemedView>
-    </ParallaxScrollView>
+    </HeaderScrollView>
   );
 }
 
