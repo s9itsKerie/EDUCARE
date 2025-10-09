@@ -78,7 +78,8 @@ export default function TabLayout() {
             {/* Right side - Navigation Tabs */}
             <View style={styles.tabsContainer}>
               {tabs.map((tab) => {
-                const isActive = pathname === tab.route || pathname.includes(`/${tab.name}`);
+                const isActive =
+                  pathname === tab.route || pathname.includes(`/${tab.name}`);
                 return (
                   <TouchableOpacity
                     key={tab.name}
@@ -103,7 +104,8 @@ export default function TabLayout() {
                         style={[
                           styles.activeIndicator,
                           {
-                            backgroundColor: Colors[colorScheme ?? "light"].tint,
+                            backgroundColor:
+                              Colors[colorScheme ?? "light"].tint,
                           },
                         ]}
                       />
@@ -148,7 +150,7 @@ const styles = StyleSheet.create({
   headerContainer: {
     paddingTop: 8,
     paddingBottom: 6,
-    paddingHorizontal: 15,
+    paddingHorizontal: 8,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -162,7 +164,7 @@ const styles = StyleSheet.create({
   titleContainer: {
     alignItems: "flex-start",
     justifyContent: "center",
-    marginLeft: 10,
+    marginLeft: -5,
   },
   logoTitle: {
     fontSize: 14,
@@ -197,7 +199,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 30,
-    paddingRight: 10,
+    paddingRight: 100,
   },
   tabButton: {
     paddingVertical: 8,
