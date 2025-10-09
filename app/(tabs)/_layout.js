@@ -1,60 +1,41 @@
-import { Tabs } from "expo-router";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Tabs, usePathname, useRouter } from "expo-router";
+import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import { Colors } from "@/constants/theme";
 import { useColorScheme } from "@/hooks/use-color-scheme";
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const tabs = [
+    { name: "home", title: "Home", route: "/home" },
+    { name: "admission", title: "Admission", route: "/admission" },
+    { name: "about", title: "About", route: "/about" },
+    { name: "contact", title: "Contact", route: "/contact" },
+  ];
 
   return (
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
-        headerShown: true, // Changed to true to show header
-        // tabBarShowLabel: false, // Hide labels if you want icon-only tabs
-        tabBarIcon: () => null,
-        tabBarStyle: {
-          position: "absolute",
-          top: 37, //Adjust this value to center with your logo/text area
-          right: 40, // pushes tabs to the right side
-          left: "auto",
-          width: "auto",
-          backgroundColor: "transparent",
-          elevation: 0,
-          borderTopWidth: 0,
-          borderBottomWidth: 0,
-          paddingRight: 20,
-          flexDirection: "row",
-        },
-        tabBarItemStyle: {
-          paddingHorizontal: 0,
-          width: "auto",
-          minWidth: "auto",
-        },
-        tabBarLabelStyle: {
-          fontSize: 13,
-          marginHorizontal: 0,
-          width: "auto",
-        },
+        headerShown: true,
+        tabBarStyle: { display: "none" }, // Hide the default tab bar
 
-        // Header with logo
+        // Custom header with logos on left and tabs on right
         header: () => (
           <View
             style={[
               styles.headerContainer,
               {
-                backgroundColor: colorScheme === "dark" ? "#000000ff" : "#fff",
+                backgroundColor: colorScheme === "dark" ? "#000000" : "#fff",
                 borderBottomColor: colorScheme === "dark" ? "#333" : "#e0e0e0",
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                paddingHorizontal: 5,
               },
             ]}
           >
+            {/* Left side - Logos and Title */}
             <View style={styles.logoContainer}>
-              {/* Three logos in a row */}
               <Image
                 source={require("@/assets/images/Naga-City.png")}
                 style={styles.nagaCityLogo}
@@ -93,6 +74,44 @@ export default function TabLayout() {
                 </Text>
               </View>
             </View>
+
+            {/* Right side - Navigation Tabs */}
+            <View style={styles.tabsContainer}>
+              {tabs.map((tab) => {
+                const isActive = pathname === tab.route || pathname.includes(`/${tab.name}`);
+                return (
+                  <TouchableOpacity
+                    key={tab.name}
+                    onPress={() => router.push(tab.route)}
+                    style={styles.tabButton}
+                  >
+                    <Text
+                      style={[
+                        styles.tabText,
+                        {
+                          color: isActive
+                            ? Colors[colorScheme ?? "light"].tint
+                            : Colors[colorScheme ?? "light"].text,
+                          fontWeight: isActive ? "600" : "400",
+                        },
+                      ]}
+                    >
+                      {tab.title}
+                    </Text>
+                    {isActive && (
+                      <View
+                        style={[
+                          styles.activeIndicator,
+                          {
+                            backgroundColor: Colors[colorScheme ?? "light"].tint,
+                          },
+                        ]}
+                      />
+                    )}
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
           </View>
         ),
       }}
@@ -129,21 +148,25 @@ const styles = StyleSheet.create({
   headerContainer: {
     paddingTop: 8,
     paddingBottom: 6,
+    paddingHorizontal: 15,
+    flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
+    justifyContent: "space-between",
     borderBottomWidth: 1,
   },
   logoContainer: {
     flexDirection: "row",
     alignItems: "center",
+    flex: 1,
   },
   titleContainer: {
-    alignItems: "flex-center",
+    alignItems: "flex-start",
     justifyContent: "center",
+    marginLeft: 10,
   },
   logoTitle: {
     fontSize: 14,
-    fontWeight: "regular",
+    fontWeight: "400",
     fontFamily: "Times New Roman",
     letterSpacing: 0.5,
     marginBottom: 2,
@@ -163,10 +186,35 @@ const styles = StyleSheet.create({
   educareProgramLogo: {
     width: 115,
     height: 115,
-    marginRight: -25.1,
+    marginRight: -25,
   },
   seedLogo: {
     width: 115,
     height: 115,
+    marginRight: 10,
+  },
+  tabsContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 30,
+    paddingRight: 10,
+  },
+  tabButton: {
+    paddingVertical: 8,
+    paddingHorizontal: 4,
+    position: "relative",
+  },
+  tabText: {
+    fontSize: 15,
+    fontFamily: "Times New Roman",
+    letterSpacing: 0.3,
+  },
+  activeIndicator: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 3,
+    borderRadius: 1.5,
   },
 });
