@@ -1,23 +1,47 @@
+import { useLocalSearchParams } from "expo-router";
+import { useEffect, useRef } from "react";
+import { Platform, ScrollView, StyleSheet } from "react-native";
+
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
-import { Linking, ScrollView, StyleSheet } from "react-native";
 
 export default function ContactScreen() {
-  const handleEmailPress = () => {
-    Linking.openURL("mailto:info@educare.edu");
-  };
+  const { section } = useLocalSearchParams();
+  const scrollViewRef = useRef(null);
 
-  const handlePhonePress = () => {
-    Linking.openURL("tel:+1234567890");
-  };
+  // Refs for specific sections
+  const seeddivisionofficepersonnelRef = useRef(null);
+  const barangayeducarecenterandteacherRef = useRef(null);
+  const officehoursRef = useRef(null);
 
-  const handleWebsitePress = () => {
-    Linking.openURL("https://www.educare.edu");
-  };
+  useEffect(() => {
+    if (section && scrollViewRef.current) {
+      let targetRef = null;
+      if (section === "seeddivisionofficepersonnel") targetRef = seeddivisionofficepersonnelRef;
+      if (section === "barangayeducarecenterandteacher") targetRef = barangayeducarecenterandteacherRef;
+      if (section === "officehours") targetRef = officehoursRef;
+
+      if (targetRef?.current && scrollViewRef.current) {
+        // Works on web & native
+        const node = targetRef.current;
+        const scrollNode = scrollViewRef.current;
+
+        // If running on web, use DOM scrollIntoView
+        if (Platform.OS === "web" && node.scrollIntoView) {
+          node.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          // Fallback for native
+          node.measureLayout(scrollNode, (x, y) => {
+            scrollNode.scrollTo({ y, animated: true });
+          });
+        }
+      }
+    }
+  }, [section]);
 
   return (
     <ThemedView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView ref={scrollViewRef} contentContainerStyle={styles.content}>
         <ThemedView style={styles.titleContainer}>
           <ThemedText type="title">Contact Us</ThemedText>
         </ThemedView>
@@ -35,14 +59,14 @@ export default function ContactScreen() {
         </ThemedView>
 
         {/* Email Section */}
-        <ThemedView style={styles.sectionContainer}>
-          <ThemedText type="defaultSemiBold">📧 Email</ThemedText>
+        <ThemedView ref={seeddivisionofficepersonnelRef} style={styles.sectionContainer}>
+          <ThemedText type="defaultSemiBold">📧 SEED Division Office Personnel</ThemedText>
           <ThemedText>info@educare.edu</ThemedText>
         </ThemedView>
 
         {/* Address Section */}
-        <ThemedView style={styles.sectionContainer}>
-          <ThemedText type="defaultSemiBold">📍 Address</ThemedText>
+        <ThemedView ref={barangayeducarecenterandteacherRef} style={styles.sectionContainer}>
+          <ThemedText type="defaultSemiBold">📍 Barangay Educare Center and Teacher</ThemedText>
           <ThemedText>123 Education Street</ThemedText>
           <ThemedText>Learning City, LC 12345</ThemedText>
           <ThemedText>United States</ThemedText>
@@ -61,7 +85,7 @@ export default function ContactScreen() {
         </ThemedView>
 
         {/* Office Hours Section */}
-        <ThemedView style={styles.sectionContainer}>
+        <ThemedView ref={officehoursRef} style={styles.sectionContainer}>
           <ThemedText type="defaultSemiBold">🕒 Office Hours</ThemedText>
           <ThemedText>Monday - Friday: 8:00 AM - 5:00 PM</ThemedText>
           <ThemedText>Saturday: 9:00 AM - 2:00 PM</ThemedText>
@@ -86,12 +110,5 @@ const styles = StyleSheet.create({
   sectionContainer: {
     marginBottom: 20,
     gap: 8,
-  },
-  contactItem: {
-    marginVertical: 4,
-  },
-  link: {
-    color: "#007AFF",
-    textDecorationLine: "underline",
   },
 });

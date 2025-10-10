@@ -8,22 +8,30 @@ import { ThemedView } from "@/components/themed-view";
 export default function AdmissionScreen() {
   const { section } = useLocalSearchParams();
   const scrollViewRef = useRef(null);
-  const requirementsRef = useRef(null);
-  const processRef = useRef(null);
+
+  // Refs for specific sections
+  const enrollmentprocessRef = useRef(null);
+  const requirementstoenrollRef = useRef(null);
+  const howtoenrollRef = useRef(null);
 
   useEffect(() => {
     if (section && scrollViewRef.current) {
       let targetRef = null;
-      if (section === "requirements") targetRef = requirementsRef;
-      if (section === "process") targetRef = processRef;
+      if (section === "enrollmentprocess") targetRef = enrollmentprocessRef;
+      if (section === "requirementstoenroll")
+        targetRef = requirementstoenrollRef;
+      if (section === "howtoenroll") targetRef = howtoenrollRef;
 
       if (targetRef?.current && scrollViewRef.current) {
+        // Works on web & native
         const node = targetRef.current;
         const scrollNode = scrollViewRef.current;
 
+        // If running on web, use DOM scrollIntoView
         if (Platform.OS === "web" && node.scrollIntoView) {
           node.scrollIntoView({ behavior: "smooth", block: "start" });
         } else {
+          // Fallback for native
           node.measureLayout(scrollNode, (x, y) => {
             scrollNode.scrollTo({ y, animated: true });
           });
@@ -48,24 +56,51 @@ export default function AdmissionScreen() {
           </ThemedText>
         </ThemedView>
 
+        {/* How to Enroll */}
+        <ThemedView ref={enrollmentprocessRef} style={styles.sectionContainer}>
+          <ThemedText type="defaultSemiBold">Enrollment Process:</ThemedText>
+          <ThemedText>1. Submit online application</ThemedText>
+          <ThemedText>2. Document verification</ThemedText>
+          <ThemedText>3. Interview process</ThemedText>
+          <ThemedText>4. Final admission decision</ThemedText>
+        </ThemedView>
+
+        {/* How to Enroll */}
+        <ThemedView ref={howtoenrollRef} style={styles.sectionContainer}>
+          <ThemedText type="defaultSemiBold">How to Enroll:</ThemedText>
+          <ThemedText>1. Submit online application</ThemedText>
+          <ThemedText>2. Document verification</ThemedText>
+          <ThemedText>3. Interview process</ThemedText>
+          <ThemedText>4. Final admission decision</ThemedText>
+        </ThemedView>
+
         {/* Requirements section */}
-        <ThemedView ref={requirementsRef} style={styles.sectionContainer}>
+        <ThemedView
+          ref={requirementstoenrollRef}
+          style={styles.sectionContainer}
+        >
           <ThemedText type="defaultSemiBold">
-            Admission Requirements:
+            Requirements to Enroll:
           </ThemedText>
           <ThemedText>• Completed application form</ThemedText>
           <ThemedText>• Academic transcripts</ThemedText>
           <ThemedText>• Letters of recommendation</ThemedText>
           <ThemedText>• Personal statement</ThemedText>
-        </ThemedView>
 
-        {/* Process section */}
-        <ThemedView ref={processRef} style={styles.sectionContainer}>
-          <ThemedText type="defaultSemiBold">Application Process:</ThemedText>
-          <ThemedText>1. Submit online application</ThemedText>
-          <ThemedText>2. Document verification</ThemedText>
-          <ThemedText>3. Interview process</ThemedText>
-          <ThemedText>4. Final admission decision</ThemedText>
+          <ThemedText>• Completed application form</ThemedText>
+          <ThemedText>• Academic transcripts</ThemedText>
+          <ThemedText>• Letters of recommendation</ThemedText>
+          <ThemedText>• Personal statement</ThemedText>
+
+          <ThemedText>• Completed application form</ThemedText>
+          <ThemedText>• Academic transcripts</ThemedText>
+          <ThemedText>• Letters of recommendation</ThemedText>
+          <ThemedText>• Personal statement</ThemedText>
+
+          <ThemedText>• Completed application form</ThemedText>
+          <ThemedText>• Academic transcripts</ThemedText>
+          <ThemedText>• Letters of recommendation</ThemedText>
+          <ThemedText>• Personal statement</ThemedText>
         </ThemedView>
       </ScrollView>
     </ThemedView>

@@ -12,14 +12,19 @@ export default function AboutScreen() {
   // Refs for specific sections
   const missionRef = useRef(null);
   const visionRef = useRef(null);
-  const valuesRef = useRef(null);
+  const corevalueRef = useRef(null);
+  const historyofeducareRef = useRef(null);
+  const educaredivisionofficelocationRef = useRef(null);
 
   useEffect(() => {
     if (section && scrollViewRef.current) {
       let targetRef = null;
       if (section === "mission") targetRef = missionRef;
       if (section === "vision") targetRef = visionRef;
-      if (section === "values") targetRef = valuesRef;
+      if (section === "corevalue") targetRef = corevalueRef;
+      if (section === "historyofeducare") targetRef = historyofeducareRef;
+      if (section === "educaredivisionofficelocation")
+        targetRef = educaredivisionofficelocationRef;
 
       if (targetRef?.current && scrollViewRef.current) {
         // Works on web & native
@@ -125,9 +130,29 @@ export default function AboutScreen() {
           </ThemedText>
         </ThemedView>
 
-        {/* Values, etc. */}
-        <ThemedView ref={valuesRef} style={styles.sectionContainer}>
-          <ThemedText type="defaultSemiBold">Our Values</ThemedText>
+        {/* Core Value, etc. */}
+        <ThemedView ref={corevalueRef} style={styles.sectionContainer}>
+          <ThemedText type="defaultSemiBold">Core Value</ThemedText>
+          <ThemedText>• Excellence in Education</ThemedText>
+          <ThemedText>• Integrity and Character</ThemedText>
+          <ThemedText>• Innovation and Creativity</ThemedText>
+          <ThemedText>• Community and Collaboration</ThemedText>
+          <ThemedText>• Respect and Inclusivity</ThemedText>
+        </ThemedView>
+
+        {/* History of EduCare, etc. */}
+        <ThemedView ref={historyofeducareRef} style={styles.sectionContainer}>
+          <ThemedText type="defaultSemiBold">History of EduCare</ThemedText>
+          <ThemedText>• Excellence in Education</ThemedText>
+          <ThemedText>• Integrity and Character</ThemedText>
+          <ThemedText>• Innovation and Creativity</ThemedText>
+          <ThemedText>• Community and Collaboration</ThemedText>
+          <ThemedText>• Respect and Inclusivity</ThemedText>
+        </ThemedView>
+
+        {/* Educare Division Office Location, etc. */}
+        <ThemedView ref={educaredivisionofficelocationRef} style={styles.sectionContainer}>
+          <ThemedText type="defaultSemiBold">Educare Division Office Location</ThemedText>
           <ThemedText>• Excellence in Education</ThemedText>
           <ThemedText>• Integrity and Character</ThemedText>
           <ThemedText>• Innovation and Creativity</ThemedText>

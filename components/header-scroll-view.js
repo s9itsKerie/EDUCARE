@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
-    height: 780,
+    height: 610, // ← THIS is your image background height!
     overflow: "hidden",
   },
   content: {

@@ -4,12 +4,34 @@ import { Tabs, usePathname, useRouter } from "expo-router";
 import { useState } from "react";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
+// Define dropdown menu items configuration
+const DROPDOWN_MENUS = {
+  admission: [
+    { label: "Enrollment Process", section: "enrollmentprocess" },
+    { label: "How to Enroll", section: "howtoenroll" },
+    { label: "Requirements to Enroll", section: "requirementstoenroll" },
+  ],
+  about: [
+    { label: "Mission", section: "mission" },
+    { label: "Vision", section: "vision" },
+    { label: "Core Value", section: "corevalue" },
+    { label: "History of EduCare", section: "historyofeducare" },
+    {
+      label: "Educare Division Office Location",
+      section: "educaredivisionofficelocation",
+    },
+  ],
+  contact: [
+    { label: "SEED Division Office Personnel", section: "emailseeddivisionofficepersonnel" },
+    { label: "Barangay Educare Center and Teacher", section: "barangayeducarecenterandteacher" },
+    { label: "Office Hours", section: "officehours" },
+  ],
+};
+
 export default function TabLayout() {
   const router = useRouter();
   const pathname = usePathname();
-  const [showAboutMenu, setShowAboutMenu] = useState(false);
-  const [showAdmissionMenu, setShowAdmissionMenu] = useState(false);
-  const [showContactMenu, setShowContactMenu] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
 
   const tabs = [
     { name: "home", title: "Home", route: "/home" },
@@ -18,15 +40,43 @@ export default function TabLayout() {
     { name: "contact", title: "Contact", route: "/contact" },
   ];
 
+  // Handler for dropdown navigation
+  const handleDropdownItemPress = (tabName, section) => {
+    router.push({
+      pathname: `/${tabName}`,
+      params: { section },
+    });
+    setActiveDropdown(null);
+  };
+
+  // Render dropdown menu
+  const renderDropdown = (tabName) => {
+    const menuItems = DROPDOWN_MENUS[tabName];
+    if (!menuItems || activeDropdown !== tabName) return null;
+
+    return (
+      <View style={styles.dropdownMenu}>
+        {menuItems.map((item) => (
+          <TouchableOpacity
+            key={item.section}
+            onPress={() => handleDropdownItemPress(tabName, item.section)}
+            style={styles.dropdownItem}
+          >
+            <Text style={styles.dropdownText}>{item.label}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+    );
+  };
+
   return (
     <ScrollProvider>
       <Tabs
         screenOptions={{
           tabBarActiveTintColor: Colors.light.tint,
           headerShown: true,
-          tabBarStyle: { display: "none" }, // Hide the default tab bar
+          tabBarStyle: { display: "none" },
 
-          // Custom header with logos on left and tabs on right
           header: () => (
             <View
               style={[
@@ -83,25 +133,16 @@ export default function TabLayout() {
                 {tabs.map((tab) => {
                   const isActive =
                     pathname === tab.route || pathname.includes(`/${tab.name}`);
-
-                  const isAbout = tab.name === "about";
-                  const isAdmission = tab.name === "admission";
-                  const isContact = tab.name === "contact";
+                  const hasDropdown = tab.name in DROPDOWN_MENUS;
 
                   return (
                     <View
                       key={tab.name}
                       onMouseEnter={() => {
-                        if (tab.name === "about") setShowAboutMenu(true);
-                        if (tab.name === "admission")
-                          setShowAdmissionMenu(true);
-                        if (tab.name === "contact") setShowContactMenu(true);
+                        if (hasDropdown) setActiveDropdown(tab.name);
                       }}
                       onMouseLeave={() => {
-                        if (tab.name === "about") setShowAboutMenu(false);
-                        if (tab.name === "admission")
-                          setShowAdmissionMenu(false);
-                        if (tab.name === "contact") setShowContactMenu(false);
+                        if (hasDropdown) setActiveDropdown(null);
                       }}
                       style={{ position: "relative" }}
                     >
@@ -130,121 +171,8 @@ export default function TabLayout() {
                         )}
                       </TouchableOpacity>
 
-                      {/* 👇 Place your dropdown menus right below this */}
-                      {isAbout && showAboutMenu && (
-                        <View style={styles.dropdownMenu}>
-                          <TouchableOpacity
-                            onPress={() => {
-                              router.push({
-                                pathname: "/about",
-                                params: { section: "mission" },
-                              });
-                              setShowAboutMenu(false);
-                            }}
-                            style={styles.dropdownItem}
-                          >
-                            <Text style={styles.dropdownText}>Mission</Text>
-                          </TouchableOpacity>
-                          <TouchableOpacity
-                            onPress={() => {
-                              router.push({
-                                pathname: "/about",
-                                params: { section: "vision" },
-                              });
-                              setShowAboutMenu(false);
-                            }}
-                            style={styles.dropdownItem}
-                          >
-                            <Text style={styles.dropdownText}>Vision</Text>
-                          </TouchableOpacity>
-                          <TouchableOpacity
-                            onPress={() => {
-                              router.push({
-                                pathname: "/about",
-                                params: { section: "values" },
-                              });
-                              setShowAboutMenu(false);
-                            }}
-                            style={styles.dropdownItem}
-                          >
-                            <Text style={styles.dropdownText}>Values</Text>
-                          </TouchableOpacity>
-                        </View>
-                      )}
-
-                      {isAdmission && showAdmissionMenu && (
-                        <View style={styles.dropdownMenu}>
-                          <TouchableOpacity
-                            onPress={() => {
-                              router.push({
-                                pathname: "/admission",
-                                params: { section: "requirements" },
-                              });
-                              setShowAdmissionMenu(false);
-                            }}
-                            style={styles.dropdownItem}
-                          >
-                            <Text style={styles.dropdownText}>
-                              Requirements
-                            </Text>
-                          </TouchableOpacity>
-                          <TouchableOpacity
-                            onPress={() => {
-                              router.push({
-                                pathname: "/admission",
-                                params: { section: "process" },
-                              });
-                              setShowAdmissionMenu(false);
-                            }}
-                            style={styles.dropdownItem}
-                          >
-                            <Text style={styles.dropdownText}>Process</Text>
-                          </TouchableOpacity>
-                        </View>
-                      )}
-
-                      {isContact && showContactMenu && (
-                        <View style={styles.dropdownMenu}>
-                          <TouchableOpacity
-                            onPress={() => {
-                              router.push({
-                                pathname: "/contact",
-                                params: { section: "email" },
-                              });
-                              setShowContactMenu(false);
-                            }}
-                            style={styles.dropdownItem}
-                          >
-                            <Text style={styles.dropdownText}>Email</Text>
-                          </TouchableOpacity>
-                          <TouchableOpacity
-                            onPress={() => {
-                              router.push({
-                                pathname: "/contact",
-                                params: { section: "address" },
-                              });
-                              setShowContactMenu(false);
-                            }}
-                            style={styles.dropdownItem}
-                          >
-                            <Text style={styles.dropdownText}>Address</Text>
-                          </TouchableOpacity>
-                          <TouchableOpacity
-                            onPress={() => {
-                              router.push({
-                                pathname: "/contact",
-                                params: { section: "officehours" },
-                              });
-                              setShowContactMenu(false);
-                            }}
-                            style={styles.dropdownItem}
-                          >
-                            <Text style={styles.dropdownText}>
-                              Office Hours
-                            </Text>
-                          </TouchableOpacity>
-                        </View>
-                      )}
+                      {/* Render dropdown if exists */}
+                      {hasDropdown && renderDropdown(tab.name)}
                     </View>
                   );
                 })}
@@ -253,30 +181,10 @@ export default function TabLayout() {
           ),
         }}
       >
-        <Tabs.Screen
-          name="home"
-          options={{
-            title: "Home",
-          }}
-        />
-        <Tabs.Screen
-          name="admission"
-          options={{
-            title: "Admission",
-          }}
-        />
-        <Tabs.Screen
-          name="about"
-          options={{
-            title: "About",
-          }}
-        />
-        <Tabs.Screen
-          name="contact"
-          options={{
-            title: "Contact",
-          }}
-        />
+        <Tabs.Screen name="home" options={{ title: "Home" }} />
+        <Tabs.Screen name="admission" options={{ title: "Admission" }} />
+        <Tabs.Screen name="about" options={{ title: "About" }} />
+        <Tabs.Screen name="contact" options={{ title: "Contact" }} />
       </Tabs>
     </ScrollProvider>
   );
