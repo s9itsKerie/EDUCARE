@@ -157,6 +157,18 @@ export default function TabLayout() {
                           >
                             <Text style={styles.dropdownText}>Vision</Text>
                           </TouchableOpacity>
+                          <TouchableOpacity
+                            onPress={() => {
+                              router.push({
+                                pathname: "/about",
+                                params: { section: "values" },
+                              });
+                              setShowAboutMenu(false);
+                            }}
+                            style={styles.dropdownItem}
+                          >
+                            <Text style={styles.dropdownText}>Values</Text>
+                          </TouchableOpacity>
                         </View>
                       )}
 

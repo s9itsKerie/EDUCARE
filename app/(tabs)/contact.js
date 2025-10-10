@@ -46,6 +46,18 @@ export default function ContactScreen() {
           <ThemedText>123 Education Street</ThemedText>
           <ThemedText>Learning City, LC 12345</ThemedText>
           <ThemedText>United States</ThemedText>
+          <ThemedText type="defaultSemiBold">📍 Address</ThemedText>
+          <ThemedText>123 Education Street</ThemedText>
+          <ThemedText>Learning City, LC 12345</ThemedText>
+          <ThemedText>United States</ThemedText>
+          <ThemedText type="defaultSemiBold">📍 Address</ThemedText>
+          <ThemedText>123 Education Street</ThemedText>
+          <ThemedText>Learning City, LC 12345</ThemedText>
+          <ThemedText>United States</ThemedText>
+          <ThemedText type="defaultSemiBold">📍 Address</ThemedText>
+          <ThemedText>123 Education Street</ThemedText>
+          <ThemedText>Learning City, LC 12345</ThemedText>
+          <ThemedText>United States</ThemedText>
         </ThemedView>
 
         {/* Office Hours Section */}

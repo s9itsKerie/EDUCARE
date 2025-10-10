@@ -12,12 +12,14 @@ export default function AboutScreen() {
   // Refs for specific sections
   const missionRef = useRef(null);
   const visionRef = useRef(null);
+  const valuesRef = useRef(null);
 
   useEffect(() => {
     if (section && scrollViewRef.current) {
       let targetRef = null;
       if (section === "mission") targetRef = missionRef;
       if (section === "vision") targetRef = visionRef;
+      if (section === "values") targetRef = valuesRef;
 
       if (targetRef?.current && scrollViewRef.current) {
         // Works on web & native
@@ -73,10 +75,58 @@ export default function AboutScreen() {
             Empower learners to become compassionate, creative, and capable
             individuals who contribute positively to society.
           </ThemedText>
+          <ThemedText>
+            Empower learners to become compassionate, creative, and capable
+            individuals who contribute positively to society.
+          </ThemedText>
+          <ThemedText>
+            Empower learners to become compassionate, creative, and capable
+            individuals who contribute positively to society.
+          </ThemedText>
+          <ThemedText>
+            Empower learners to become compassionate, creative, and capable
+            individuals who contribute positively to society.
+          </ThemedText>
+          <ThemedText>
+            Empower learners to become compassionate, creative, and capable
+            individuals who contribute positively to society.
+          </ThemedText>
+          <ThemedText>
+            Empower learners to become compassionate, creative, and capable
+            individuals who contribute positively to society.
+          </ThemedText>
+          <ThemedText>
+            Empower learners to become compassionate, creative, and capable
+            individuals who contribute positively to society.
+          </ThemedText>
+          <ThemedText>
+            Empower learners to become compassionate, creative, and capable
+            individuals who contribute positively to society.
+          </ThemedText>
+          <ThemedText>
+            Empower learners to become compassionate, creative, and capable
+            individuals who contribute positively to society.
+          </ThemedText>
+          <ThemedText>
+            Empower learners to become compassionate, creative, and capable
+            individuals who contribute positively to society.
+          </ThemedText>
+          <ThemedText>
+            Empower learners to become compassionate, creative, and capable
+            individuals who contribute positively to society.
+          </ThemedText>
+          <ThemedText>
+            Empower learners to become compassionate, creative, and capable
+            individuals who contribute positively to society.
+          </ThemedText>
+          <ThemedText>
+            Empower learners to become compassionate, creative, and capable
+            individuals who contribute positively to society.
+          </ThemedText>
         </ThemedView>
 
         {/* Values, etc. */}
-        <ThemedView style={styles.sectionContainer}>
+        <ThemedView ref={valuesRef} style={styles.sectionContainer}>
           <ThemedText type="defaultSemiBold">Our Values</ThemedText>
           <ThemedText>• Excellence in Education</ThemedText>
           <ThemedText>• Integrity and Character</ThemedText>
