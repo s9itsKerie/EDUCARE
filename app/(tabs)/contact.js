@@ -1,7 +1,6 @@
-import { Linking, ScrollView, StyleSheet } from "react-native";
-
 import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
+import { Linking, ScrollView, StyleSheet } from "react-native";
 
 export default function ContactScreen() {
   const handleEmailPress = () => {
@@ -22,43 +21,34 @@ export default function ContactScreen() {
         <ThemedView style={styles.titleContainer}>
           <ThemedText type="title">Contact Us</ThemedText>
         </ThemedView>
+
         <ThemedView style={styles.sectionContainer}>
           <ThemedText type="subtitle">Get in Touch</ThemedText>
           <ThemedText>
             We&apos;re here to help! Reach out to us for any questions about
             admission, programs, or general inquiries.
           </ThemedText>
-        </ThemedView>{" "}
+        </ThemedView>
+
         <ThemedView style={styles.sectionContainer}>
           <ThemedText type="defaultSemiBold">Contact Information</ThemedText>
-
-          <ThemedView style={styles.contactItem}>
-            <ThemedText type="defaultSemiBold">📧 Email:</ThemedText>
-            <ThemedText style={styles.link} onPress={handleEmailPress}>
-              info@educare.edu
-            </ThemedText>
-          </ThemedView>
-
-          <ThemedView style={styles.contactItem}>
-            <ThemedText type="defaultSemiBold">📞 Phone:</ThemedText>
-            <ThemedText style={styles.link} onPress={handlePhonePress}>
-              +1 (234) 567-8900
-            </ThemedText>
-          </ThemedView>
-
-          <ThemedView style={styles.contactItem}>
-            <ThemedText type="defaultSemiBold">🌐 Website:</ThemedText>
-            <ThemedText style={styles.link} onPress={handleWebsitePress}>
-              www.educare.edu
-            </ThemedText>
-          </ThemedView>
         </ThemedView>
+
+        {/* Email Section */}
+        <ThemedView style={styles.sectionContainer}>
+          <ThemedText type="defaultSemiBold">📧 Email</ThemedText>
+          <ThemedText>info@educare.edu</ThemedText>
+        </ThemedView>
+
+        {/* Address Section */}
         <ThemedView style={styles.sectionContainer}>
           <ThemedText type="defaultSemiBold">📍 Address</ThemedText>
           <ThemedText>123 Education Street</ThemedText>
           <ThemedText>Learning City, LC 12345</ThemedText>
           <ThemedText>United States</ThemedText>
         </ThemedView>
+
+        {/* Office Hours Section */}
         <ThemedView style={styles.sectionContainer}>
           <ThemedText type="defaultSemiBold">🕒 Office Hours</ThemedText>
           <ThemedText>Monday - Friday: 8:00 AM - 5:00 PM</ThemedText>
