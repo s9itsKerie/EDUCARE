@@ -2,10 +2,9 @@ import { Tabs, usePathname, useRouter } from "expo-router";
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import { Colors } from "@/constants/theme";
-import { useColorScheme } from "@/hooks/use-color-scheme";
+import { ScrollProvider } from "@/contexts/ScrollContext";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -17,9 +16,10 @@ export default function TabLayout() {
   ];
 
   return (
-    <Tabs
+    <ScrollProvider>
+      <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
+        tabBarActiveTintColor: Colors.light.tint,
         headerShown: true,
         tabBarStyle: { display: "none" }, // Hide the default tab bar
 
@@ -29,8 +29,8 @@ export default function TabLayout() {
             style={[
               styles.headerContainer,
               {
-                backgroundColor: colorScheme === "dark" ? "#000000" : "#fff",
-                borderBottomColor: colorScheme === "dark" ? "#333" : "#e0e0e0",
+                backgroundColor: "#fff",
+                borderBottomColor: "#e0e0e0",
               },
             ]}
           >
@@ -56,7 +56,7 @@ export default function TabLayout() {
                   style={[
                     styles.logoTitle,
                     {
-                      color: Colors[colorScheme ?? "light"].text,
+                      color: Colors.light.text,
                     },
                   ]}
                 >
@@ -66,7 +66,7 @@ export default function TabLayout() {
                   style={[
                     styles.logoSubtitle,
                     {
-                      color: Colors[colorScheme ?? "light"].tint,
+                      color: "#2155DF",
                     },
                   ]}
                 >
@@ -91,8 +91,8 @@ export default function TabLayout() {
                         styles.tabText,
                         {
                           color: isActive
-                            ? Colors[colorScheme ?? "light"].tint
-                            : Colors[colorScheme ?? "light"].text,
+                            ? "#2155DF" // Active tab color
+                            : Colors.light.text, // Inactive tab color
                           fontWeight: isActive ? "600" : "400",
                         },
                       ]}
@@ -104,8 +104,7 @@ export default function TabLayout() {
                         style={[
                           styles.activeIndicator,
                           {
-                            backgroundColor:
-                              Colors[colorScheme ?? "light"].tint,
+                            backgroundColor: "#2155DF",
                           },
                         ]}
                       />
@@ -143,6 +142,7 @@ export default function TabLayout() {
         }}
       />
     </Tabs>
+    </ScrollProvider>
   );
 }
 
@@ -208,7 +208,8 @@ const styles = StyleSheet.create({
   },
   tabText: {
     fontSize: 15,
-    fontFamily: "Times New Roman",
+    fontFamily: "Helvetica",
+    fontWeight: 400,
     letterSpacing: 0.3,
   },
   activeIndicator: {
